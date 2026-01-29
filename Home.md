@@ -22,6 +22,33 @@
   - llama3.1:8b
                           
 - General Problems Encountered 
+  - Very verbose Japanese Tool Description confuses the LLMs. 
   - MapFan Tools return non-standard JSON Format which some models have difficulties parsing.
   - MapFan Tools return very verbose JSON data which slows down the LLM. 
-  - 
+  - MapFan Tool `mapfan_calc_route` parameters are confusing. The source and destination points are String 
+and Models like Llama gets confused if the string should be (Longitude,Latitude) or (Latitude,Longitude).
+  - For CSV data like the 500m Mesh Census Data, Japanese column names are not understandable to all LLMs tested.  
+ 
+- Problems Encountered with Specific LLMs
+  - Gemma-Tools
+    * mixes Languages (Thai?) in output response
+    * dumps output data as Json
+    * incomplete output
+    * can not handle complex JSON structures. 
+    * no reasoning
+  - Llama
+    * repeats calling the tool (mapfan_calc_route) on error without even changing parameters. 
+    * can not handle complex JSON structures. 
+    * no reasoning
+  - Ministral
+    * 3B mixes Language (Russian?) in output response
+    * can not handle complex JSON structures. 
+    * no reasoning
+  - Qwen
+    * 4B always outputs its Thinking notes, making the output very verbose.
+    * can not handle complex JSON structures. 
+
+- Personal Notes
+  - Qwen and Ministral  have very organized output
+  - Qwen:8b seems to have reasoning capability 
+ 
