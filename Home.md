@@ -21,6 +21,13 @@
   - ministral-3:3b-instruct-2512-q8_0
   - llama3.1:8b
                           
+- 遭遇した一般的な問題
+  - 非常に冗長な日本語のツール説明がLLMを混乱させる。
+  - MapFanツールが非標準のJSON形式を返すため、一部のモデルが解析に困難を抱える。
+  - MapFanツールが非常に冗長なJSONデータを返すため、LLMの処理速度が低下する。
+  - MapFanツール`mapfan_calc_route`のパラメータが分かりにくい。出発地点と目的地点が文字列型であり、Llamaのようなモデルは文字列が(経度,緯度)なのか(緯度,経度)なのかで混乱する。
+  - 500mメッシュ国勢調査データのようなCSVデータについて、日本語の列名がテストしたすべてのLLMにとって理解困難である。
+
 - General Problems Encountered 
   - Very verbose Japanese Tool Description confuses the LLMs. 
   - MapFan Tools return non-standard JSON Format which some models have difficulties parsing.
@@ -29,6 +36,25 @@
 and Models like Llama gets confused if the string should be (Longitude,Latitude) or (Latitude,Longitude).
   - For CSV data like the 500m Mesh Census Data, Japanese column names are not understandable to all LLMs tested.  
  
+- 特定のLLMで遭遇した問題
+  - Gemma-Tools
+    * 出力応答に言語(タイ語?)が混在する
+    * 出力データをJsonとしてダンプする
+    * 不完全な出力
+    * 複雑なJSON構造を処理できない
+    * 推論機能がない
+  - Llama
+    * エラー時にパラメータを変更せずにツール(mapfan_calc_route)を繰り返し呼び出す
+    * 複雑なJSON構造を処理できない
+    * 推論機能がない
+  - Ministral
+    * 3Bは出力応答に言語(ロシア語?)が混在する
+    * 複雑なJSON構造を処理できない
+    * 推論機能がない
+  - Qwen
+    * 4Bは常に思考メモを出力するため、出力が非常に冗長になる
+    * 複雑なJSON構造を処理できない
+
 - Problems Encountered with Specific LLMs
   - Gemma-Tools
     * mixes Languages (Thai?) in output response
@@ -47,6 +73,10 @@ and Models like Llama gets confused if the string should be (Longitude,Latitude)
   - Qwen
     * 4B always outputs its Thinking notes, making the output very verbose.
     * can not handle complex JSON structures. 
+
+- 個人的なメモ
+  - QwenとMinstralは非常に整理された出力を持つ
+  - Qwen:8bは推論能力を持っているようである
 
 - Personal Notes
   - Qwen and Ministral  have very organized output
